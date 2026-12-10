@@ -34,7 +34,7 @@ export const GAITS = {
   trote: {
     id: 'trote', nome: 'Trote', en: 'Trot',
     offsets: { LH: 0, RF: 0, RH: 0.5, LF: 0.5 },
-    duty: 0.38, excursion: 96, lift: { front: 22, hind: 18 }, fold: { front: 80, hind: 60 },
+    duty: 0.38, excursion: 84, lift: { front: 22, hind: 18 }, fold: { front: 80, hind: 60 },
     strideHz: 1.35, bob: { amp: 3.4, freq: 2, phase: 0.0 }, pitch: 0.3,
     nod: { amp: 0.8, freq: 2, phase: 0 }, neck: 46, tail: { lift: 10, sway: 3 },
     velocidade: '13–19 km/h (trotadores de corrida > 50 km/h)', passada: '2,5–3 m', tempos: 2,
@@ -49,7 +49,7 @@ export const GAITS = {
   canter: {
     id: 'canter', nome: 'Cânter', en: 'Canter (mão direita)',
     offsets: { LH: 0, RH: 0.28, LF: 0.3, RF: 0.54 },
-    duty: 0.38, excursion: 104, lift: { front: 26, hind: 18 }, fold: { front: 95, hind: 70 },
+    duty: 0.38, excursion: 86, lift: { front: 26, hind: 18 }, fold: { front: 95, hind: 70 },
     strideHz: 1.7, bob: { amp: 3.5, freq: 1, phase: 0.55 }, pitch: 3.5,
     nod: { amp: 9, freq: 1, phase: 0.6 }, neck: 42, tail: { lift: 18, sway: 6 },
     velocidade: '16–27 km/h', passada: '3–3,5 m', tempos: 3,
@@ -64,7 +64,7 @@ export const GAITS = {
   galope: {
     id: 'galope', nome: 'Galope', en: 'Gallop (mão direita)',
     offsets: { LH: 0, RH: 0.12, LF: 0.37, RF: 0.5 },
-    duty: 0.27, excursion: 120, lift: { front: 30, hind: 22 }, fold: { front: 110, hind: 80 },
+    duty: 0.27, excursion: 88, lift: { front: 30, hind: 22 }, fold: { front: 110, hind: 80 },
     strideHz: 2.3, bob: { amp: 4, freq: 1, phase: 0.62 }, pitch: 4,
     nod: { amp: 10, freq: 1, phase: 0.7 }, neck: 30, tail: { lift: 30, sway: 7 },
     velocidade: '40–70 km/h', passada: '6–7,5 m', tempos: 4,
@@ -79,7 +79,7 @@ export const GAITS = {
   tolt: {
     id: 'tolt', nome: 'Tölt', en: 'Tölt',
     offsets: { LH: 0, LF: 0.25, RH: 0.5, RF: 0.75 },
-    duty: 0.46, excursion: 88, lift: { front: 26, hind: 14 }, fold: { front: 95, hind: 50 },
+    duty: 0.46, excursion: 82, lift: { front: 26, hind: 14 }, fold: { front: 95, hind: 50 },
     strideHz: 1.45, bob: { amp: 0.6, freq: 4, phase: 0 }, pitch: 0.3,
     nod: { amp: 1.5, freq: 2, phase: 0 }, neck: 54, tail: { lift: 8, sway: 3 },
     velocidade: 'do passo até ~30 km/h', passada: '2–3 m', tempos: 4,
@@ -94,7 +94,7 @@ export const GAITS = {
   batida: {
     id: 'batida', nome: 'Marcha batida', en: 'Marcha batida',
     offsets: { LH: 0, RF: 0.07, RH: 0.5, LF: 0.57 },
-    duty: 0.58, excursion: 86, lift: { front: 17, hind: 13 }, fold: { front: 70, hind: 50 },
+    duty: 0.58, excursion: 82, lift: { front: 17, hind: 13 }, fold: { front: 70, hind: 50 },
     strideHz: 1.15, bob: { amp: 1.4, freq: 2, phase: 0.1 }, pitch: 0.3,
     nod: { amp: 3, freq: 2, phase: 0 }, neck: 50, tail: { lift: 4, sway: 3 },
     velocidade: '~10–18 km/h', passada: '~2 m', tempos: 4,
@@ -109,7 +109,7 @@ export const GAITS = {
   picada: {
     id: 'picada', nome: 'Marcha picada', en: 'Marcha picada',
     offsets: { LH: 0, LF: 0.1, RH: 0.5, RF: 0.6 },
-    duty: 0.58, excursion: 82, lift: { front: 15, hind: 12 }, fold: { front: 65, hind: 45 },
+    duty: 0.58, excursion: 80, lift: { front: 15, hind: 12 }, fold: { front: 65, hind: 45 },
     strideHz: 1.2, bob: { amp: 0.9, freq: 2, phase: 0.1 }, pitch: 0.3,
     nod: { amp: 2, freq: 2, phase: 0 }, neck: 50, tail: { lift: 4, sway: 3 },
     velocidade: '~10–18 km/h', passada: '~1,8 m', tempos: 4,
@@ -124,7 +124,7 @@ export const GAITS = {
   andadura: {
     id: 'andadura', nome: 'Andadura (pace)', en: 'Pace',
     offsets: { LH: 0, LF: 0, RH: 0.5, RF: 0.5 },
-    duty: 0.4, excursion: 98, lift: { front: 18, hind: 14 }, fold: { front: 75, hind: 55 },
+    duty: 0.4, excursion: 84, lift: { front: 18, hind: 14 }, fold: { front: 75, hind: 55 },
     strideHz: 1.5, bob: { amp: 2.2, freq: 2, phase: 0 }, pitch: 0.3,
     nod: { amp: 1, freq: 2, phase: 0 }, neck: 46, tail: { lift: 10, sway: 4 },
     velocidade: '15–50 km/h (pacers de corrida)', passada: '2,5–4 m', tempos: 2,

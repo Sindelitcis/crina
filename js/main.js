@@ -12,9 +12,10 @@ import { initQuiz } from './ui/quiz-ui.js';
 import { initGlossary } from './ui/glossary-ui.js';
 import { BREEDS } from './data/breeds.js';
 import { BANK } from './quiz/bank.js';
-import { $, $$ } from './ui/dom.js';
+import { $, $$, revealInStrip } from './ui/dom.js';
 
 function initNav() {
+  const nav = $('.nav');
   const links = $$('.nav a');
   const byId = Object.fromEntries(links.map((a) => [a.getAttribute('href').slice(1), a]));
   const io = new IntersectionObserver((es) => {
@@ -22,7 +23,7 @@ function initNav() {
       if (!e.isIntersecting) continue;
       links.forEach((a) => a.removeAttribute('aria-current'));
       const a = byId[e.target.id];
-      if (a) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+      if (a) { a.setAttribute('aria-current', 'true'); revealInStrip(nav, a); } // nunca rola a página
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('main > section[id]').forEach((s) => io.observe(s));

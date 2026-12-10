@@ -54,3 +54,15 @@ export function mount(el, ...kids) {
   el.replaceChildren(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false));
   return el;
 }
+
+/**
+ * Mostra um item dentro de uma barra com rolagem horizontal mexendo SÓ na barra.
+ * (scrollIntoView rolaria a página inteira junto e brigaria com a rolagem da pessoa.)
+ */
+export function revealInStrip(strip, item, pad = 16) {
+  const s = strip.getBoundingClientRect(), r = item.getBoundingClientRect();
+  const left = r.left - s.left + strip.scrollLeft;
+  const right = left + r.width;
+  if (left - pad < strip.scrollLeft) strip.scrollTo({ left: Math.max(0, left - pad), behavior: 'auto' });
+  else if (right + pad > strip.scrollLeft + strip.clientWidth) strip.scrollTo({ left: right + pad - strip.clientWidth, behavior: 'auto' });
+}

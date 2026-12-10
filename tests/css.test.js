@@ -21,3 +21,8 @@ test('chaves balanceadas nos arquivos CSS', () => {
     assert.equal(abre, fecha, nome);
   }
 });
+
+test('cartões da evolução sem rolagem interna (bug: roda do mouse ficava presa no cartão)', () => {
+  const rule = sections.match(/\.genus \{[^}]*\}/)[0];
+  assert.doesNotMatch(rule, /overflow:\s*(auto|scroll)/);
+});

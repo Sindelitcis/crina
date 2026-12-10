@@ -59,3 +59,25 @@ test('quiz monta a tela com mount(), que filtra filhos opcionais', async () => {
   const src = readFileSync(new URL('../js/ui/quiz-ui.js', import.meta.url), 'utf8');
   assert.doesNotMatch(src, /app\.replaceChildren\(/);
 });
+
+test('revealInStrip rola só a barra, nunca a página (bug: rolagem puxava de volta para cima)', async () => {
+  const { revealInStrip } = await import('../js/ui/dom.js');
+  const calls = [];
+  const strip = { scrollLeft: 0, clientWidth: 300, getBoundingClientRect: () => ({ left: 100, width: 300 }), scrollTo: (o) => calls.push(o) };
+  let pageScrolled = false;
+  const item = { getBoundingClientRect: () => ({ left: 500, width: 80 }), scrollIntoView: () => { pageScrolled = true; } };
+  revealInStrip(strip, item);
+  assert.equal(pageScrolled, false);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].left, 400 + 80 + 16 - 300);
+  // item já visível: não mexe
+  calls.length = 0;
+  revealInStrip(strip, { getBoundingClientRect: () => ({ left: 150, width: 60 }) });
+  assert.equal(calls.length, 0);
+});
+
+test('nada rola a página sozinho durante a rolagem: main.js não usa scrollIntoView', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /scrollIntoView/);
+});

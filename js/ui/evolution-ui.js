@@ -104,7 +104,11 @@ export function initEvolution() {
   const cards = [...track.children];
   let pinned = false;
   const layout = () => {
-    const small = innerWidth < 720 || !motionOK();
+    // fixa a faixa só se couber: tela larga, movimento permitido e o cartão mais alto inteiro na tela
+    section.classList.remove('evo--static');
+    const tallest = Math.max(...cards.map((c) => c.offsetHeight));
+    const room = sticky.clientHeight - 54 - 48; // régua + respiro
+    const small = innerWidth < 720 || !motionOK() || tallest > room;
     section.classList.toggle('evo--static', small);
     pinned = !small;
     if (!pinned) { pin.style.height = ''; track.style.transform = ''; return; }
@@ -129,7 +133,10 @@ export function initEvolution() {
     now.textContent = `${g.nome} · ~${maLabel(mid)}`;
   };
   addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
-  addEventListener('resize', layout);
+  // só recalcula se a LARGURA mudar: no celular a barra de endereço muda a altura durante a rolagem,
+  // e recalcular a altura do trilho no meio do gesto faz a página "pular"
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; layout(); } });
   document.addEventListener('crina:motion', layout);
   layout();
 }

@@ -170,7 +170,7 @@
 .evo__now { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 0.72rem; color: var(--rust); white-space: nowrap; transition: left 0.1s linear; }
 .evo__now::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 2px; height: 40px; background: var(--rust); transform: translateX(-1px); }
 .evo__track { display: flex; gap: 1.4rem; padding-inline: var(--gutter); will-change: transform; }
-.genus { flex: 0 0 min(440px, 84vw); padding: 1.3rem 1.4rem; display: grid; gap: 0.8rem; align-content: start; max-height: calc(100svh - 12rem); overflow: auto; }
+.genus { flex: 0 0 min(440px, 84vw); padding: 1.3rem 1.4rem; display: grid; gap: 0.8rem; align-content: start; } /* sem rolagem interna: ela "prendia" a roda do mouse */
 .genus header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .genus h3 { font-size: var(--step-2); font-style: italic; }
 .genus .ma { font-family: var(--f-mono); font-size: 0.78rem; color: var(--rust); white-space: nowrap; }
@@ -194,7 +194,7 @@
 .compare { padding: 1rem 1.2rem; margin-bottom: 1.6rem; }
 .compare__head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; }
 .compare__head h3 { font-size: var(--step-1); }
-.compare canvas { width: 100%; height: clamp(190px, 46vw, 300px); margin-top: 0.4rem; }
+.compare canvas { width: 100%; height: clamp(190px, 46vw, 300px); margin-top: 0.4rem; background: var(--stage); border-radius: 10px; }
 .breeds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 1rem; }
 .breed { container-type: inline-size; display: flex; flex-direction: column; overflow: hidden; }
 .breed__pic { background: var(--stage); border-bottom: 1px solid var(--line); position: relative; }
