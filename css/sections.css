@@ -62,7 +62,7 @@
 }
 
 /* ——— Genética ——— */
-.gen { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1rem 1.4rem; grid-template-areas: 'tabs tabs' 'presets presets' 'loci view' 'cross cross'; align-items: start; }
+.gen { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1rem 1.4rem; grid-template-areas: 'tabs tabs' 'presets presets' 'loci view'; align-items: start; }
 .gen__parents { grid-area: tabs; justify-self: start; }
 .gen__parents button { font-size: 0.95rem; padding: 0.4rem 1.1rem; }
 .gen__presets { grid-area: presets; }
@@ -86,7 +86,7 @@
 .locus summary::before { content: '+ '; }
 .locus details[open] summary::before { content: '– '; }
 @media (max-width: 560px) { .locus { grid-template-columns: 1fr; } }
-.gen__cross { grid-area: cross; padding: 1.4rem 1.5rem; }
+.gen__cross { padding: 1.4rem 1.5rem; margin-top: 1rem; }
 .gen__cross h3 { font-size: var(--step-2); }
 .cross__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 1rem; }
 .cross__grid h4 { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-bottom: 0.6rem; font-weight: 400; }
@@ -103,7 +103,7 @@
 .warn { margin-top: 1.2rem; border: 1px solid color-mix(in srgb, var(--danger) 50%, transparent); background: color-mix(in srgb, var(--danger) 8%, transparent); border-radius: 10px; padding: 0.8rem 1rem; font-size: 0.92rem; }
 .warn strong { color: var(--danger); }
 @media (max-width: 980px) {
-  .gen { grid-template-columns: 1fr; grid-template-areas: 'tabs' 'presets' 'view' 'loci' 'cross'; }
+  .gen { grid-template-columns: 1fr; grid-template-areas: 'tabs' 'presets' 'view' 'loci'; }
   .gen__view { position: static; }
 }
 

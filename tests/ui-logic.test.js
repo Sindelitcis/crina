@@ -59,3 +59,21 @@ test('régua em tela estreita: grade legível (bug: rótulos 1300, 1250… amont
   }
   assert.ok(compareLayout(375, 6).overlap > compareLayout(1200, 6).overlap);
 });
+
+test('régua: cabeça do cavalo mais alto (à direita) cabe na tela (bug: Shire cortado)', async () => {
+  const { compareLayout, compareCenters, breedMorph } = await import('../js/ui/breeds-ui.js');
+  const { BREEDS } = await import('../js/data/breeds.js');
+  const { Horse, headPoint } = await import('../js/engine/horse.js');
+  const ids = ['falabella', 'shetland', 'crioulo', 'mangalarga-marchador', 'psi', 'shire'];
+  for (const w of [320, 375, 600, 900, 1100, 1400]) {
+    for (let n = 1; n <= ids.length; n++) {
+      const sel = ids.slice(ids.length - n).map((id) => BREEDS.find((b) => b.id === id));
+      const { left, slot, overlap } = compareLayout(w, n);
+      const k = compareScale({ ground: 266, slot, overlap, heights: sel.map((b) => breedMorph(b).height) });
+      const cx = compareCenters({ w, left, slot, k }, sel);
+      const m = breedMorph(sel[n - 1]);
+      const muzzle = cx[n - 1] - 10 * k + headPoint(new Horse({ morph: m }).pose(), m, 60, -5).x * k * (m.height / 158);
+      assert.ok(muzzle <= w, `w=${w} n=${n}: focinho em ${muzzle.toFixed(0)} px`);
+    }
+  }
+});

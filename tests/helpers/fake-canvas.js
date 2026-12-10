@@ -25,7 +25,7 @@ export function fakeContext(log = { calls: 0, bad: [] }) {
 export function installFakeDom() {
   const log = { calls: 0, bad: [] };
   globalThis.window ??= { devicePixelRatio: 1 };
-  globalThis.Path2D ??= class { moveTo() {} lineTo() {} bezierCurveTo() {} quadraticCurveTo() {} closePath() {} arc() {} ellipse() {} };
+  globalThis.Path2D ??= class { moveTo() {} lineTo() {} bezierCurveTo() {} quadraticCurveTo() {} closePath() {} arc() {} ellipse() {} rect() {} addPath() {} };
   globalThis.document = {
     hidden: false,
     documentElement: { dataset: {} },

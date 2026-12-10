@@ -2,7 +2,7 @@
 import { BREEDS, TIPOS, REGIOES } from '../data/breeds.js';
 import { EXTRA, STATUS, influenced } from '../data/breeds-extra.js';
 import { lookFor, defaultGenotype, phenotype } from '../genetics/genetics.js';
-import { Horse } from '../engine/horse.js';
+import { Horse, headPoint } from '../engine/horse.js';
 import { drawStill } from './still.js';
 import { setupCanvas, loop, cssVar } from './canvas.js';
 import { genBreed } from '../quiz/engine.js';
@@ -48,6 +48,20 @@ export function compareLayout(w, n) {
   return { narrow, left, person: left - (narrow ? 34 : 50), overlap: narrow ? 2.8 : 1.8, slot: (w - left) / Math.max(1, n) };
 }
 
+/**
+ * Centro (px) de cada cavalo da régua. Se o último (o mais alto, à direita) passaria da borda
+ * com a cabeça, a fila inteira recua (bug: cabeça do Shire cortada).
+ */
+export function compareCenters({ w, left, slot, k }, sel) {
+  const cx = sel.map((_, i) => left + slot * (i + 0.5));
+  if (!sel.length) return cx;
+  const m = breedMorph(sel[sel.length - 1]);
+  const pose = new Horse({ morph: m, gait: null }).pose();
+  const reach = Math.max(headPoint(pose, m, 60, -5).x, headPoint(pose, m, 0, 22).x) * k * (m.height / 158);
+  const over = cx[cx.length - 1] - 10 * k + reach + 6 - w;
+  return over > 0 ? cx.map((x) => x - over) : cx;
+}
+
 const gaitFor = (b) => {
   if (b.id === 'islandes') return 'tolt';
   if (['mangalarga-marchador', 'campolina'].includes(b.id)) return 'batida';
@@ -89,15 +103,16 @@ export function paintCompare(ctx, { w, h: H, dpr }, breeds, color) {
   ctx.textAlign = 'left';
   // cavalos: todos na mesma escala; em fila, os da direita (mais altos) ao fundo
   if (!n) return;
+  const centers = compareCenters({ w, left, slot, k }, sel);
   for (let i = n - 1; i >= 0; i--) {
     const b = sel[i];
     const horse = new Horse({ look: breedLook(b), morph: breedMorph(b), gait: null, seed: i * 3 + 2 });
-    const cx = left + slot * (i + 0.5);
+    const cx = centers[i];
     horse.draw(ctx, { x: cx - 10 * k, y: ground, pxPerCm: k, dpr });
   }
   sel.forEach((b, i) => {
     const m = breedMorph(b);
-    const cx = left + slot * (i + 0.5);
+    const cx = centers[i];
     // linha da cernelha
     const wy = ground - m.height * k;
     ctx.strokeStyle = color('--rust');

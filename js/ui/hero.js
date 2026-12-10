@@ -74,8 +74,11 @@ export function initHero() {
         if (d.px > w + 260 * pxPerCm) d.px = -200 * pxPerCm;
       }
       const y = ground - (1 - d.depth) * h * 0.12;
+      // fora da tela: só anda, não desenha
+      if (d.px + 200 * pxPerCm < 0 || d.px - 190 * pxPerCm > w) continue;
       ctx.globalAlpha = 0.55 + d.depth * 0.45;
-      d.horse.draw(ctx, { x: d.px, y, pxPerCm, dpr });
+      // os do fundo em resolução menor: custam bem menos e o leve desfoque reforça a profundidade
+      d.horse.draw(ctx, { x: d.px, y, pxPerCm, dpr, res: d.depth < 0.9 ? 0.6 : 1 });
       ctx.globalAlpha = 1;
     }
   }

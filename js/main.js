@@ -12,7 +12,7 @@ import { initQuiz } from './ui/quiz-ui.js';
 import { initGlossary } from './ui/glossary-ui.js';
 import { BREEDS } from './data/breeds.js';
 import { BANK } from './quiz/bank.js';
-import { $, $$, revealInStrip } from './ui/dom.js';
+import { $, $$, revealInStrip, fitSticky } from './ui/dom.js';
 
 function initNav() {
   const nav = $('.nav');
@@ -50,6 +50,8 @@ function boot() {
   initPrefs();
   initCounts();
   initNav();
+  // painéis laterais fixos: nunca escondem a própria parte de baixo
+  for (const sel of ['.gait__info', '.gen__view', '.anat__card']) fitSticky($(sel));
   const inits = { initHero, initGaitLab, initGenetics, initAnatomy, initEvolution, initBreeds, initHistory, initAlmanac, initQuiz, initGlossary };
   for (const [name, fn] of Object.entries(inits)) {
     try { fn(); } catch (err) { console.error(`[${name}]`, err); } // uma seção com erro não derruba as outras

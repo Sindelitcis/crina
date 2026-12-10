@@ -56,6 +56,23 @@ export function mount(el, ...kids) {
 }
 
 /**
+ * Distância do topo para um painel sticky: o normal é logo abaixo da barra do topo; se o painel for
+ * mais alto que a tela, o topo fica negativo para que a parte de baixo também chegue a aparecer.
+ */
+export function stickyTop(viewH, elH, top = 80, gap = 16) {
+  return Math.min(top, viewH - elH - gap);
+}
+
+/** Mantém o `top` de um painel sticky certo quando ele ou a janela mudam de tamanho. */
+export function fitSticky(el, top = 80) {
+  if (!el) return;
+  const upd = () => { el.style.top = `${stickyTop(innerHeight, el.offsetHeight, top)}px`; };
+  new ResizeObserver(upd).observe(el);
+  addEventListener('resize', upd);
+  upd();
+}
+
+/**
  * Mostra um item dentro de uma barra com rolagem horizontal mexendo SÓ na barra.
  * (scrollIntoView rolaria a página inteira junto e brigaria com a rolagem da pessoa.)
  */
