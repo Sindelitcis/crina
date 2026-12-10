@@ -8,7 +8,7 @@ import { $, $$, h, fmt, segmented } from './dom.js';
 
 const lerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
 
-function anchorWorld(pose, morph, a) {
+export function anchorWorld(pose, morph, a) {
   if (a.kind === 'body') return pose.toWorld({ x: a.x, y: a.y });
   if (a.kind === 'head') return headPoint(pose, morph, a.x, a.y);
   if (a.kind === 'neck') { const p = lerp(pose.neck.root, pose.neck.poll, a.t); return { x: p.x - 6, y: p.y + 10 }; }
@@ -23,6 +23,19 @@ function anchorWorld(pose, morph, a) {
     case 'hoof': return { x: L.hoof.x - 5, y: 5 };
     default: return L.joint;
   }
+}
+
+/**
+ * Escala e posição do cavalo no palco. Em palco estreito (celular) o cavalo ocupa a largura toda;
+ * no largo, sobra espaço em volta como antes.
+ */
+export function anatFrame(w, H) {
+  if (w < 520) {
+    // de pé o cavalo vai de ~-110 cm (cauda) a ~+111 cm (focinho) e até ~220 cm de altura (orelhas)
+    const k = Math.min((H * 0.95 - 6) / 222, (w - 14) / 224);
+    return { k, x0: w * 0.5, g: H * 0.95 };
+  }
+  return { k: Math.min(H / 250, w / 300), x0: w * 0.47, g: H * 0.93 };
 }
 
 export function initAnatomy() {
@@ -44,8 +57,7 @@ export function initAnatomy() {
     const { ctx, w, h: H, dpr } = st;
     if (!w) return;
     ctx.clearRect(0, 0, w, H);
-    const k = Math.min(H / 250, w / 300);
-    const x0 = w * 0.47, g = H * 0.93;
+    const { k, x0, g } = anatFrame(w, H);
     if (mode !== 'ossos') {
       ctx.globalAlpha = mode === 'mix' ? 0.42 : 1;
       renderer.draw(ctx, pose, look, morph, { x: x0, y: g, pxPerCm: k, dpr, seed: 4 });

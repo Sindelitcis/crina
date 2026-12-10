@@ -3,7 +3,7 @@ import { Horse } from '../engine/horse.js';
 import { GAITS, GAIT_ORDER, LEGS, supportAt, supportProfile, hasSuspension, supportType } from '../engine/gaits.js';
 import { lookFor, defaultGenotype } from '../genetics/genetics.js';
 import { setupCanvas, loop, motionOK, cssVar } from './canvas.js';
-import { footfallSVG, supportDots } from './footfall.js';
+import { mountFootfall, supportDots } from './footfall.js';
 import { $, h, fmt, transition } from './dom.js';
 import { prefs } from './prefs.js';
 
@@ -119,8 +119,8 @@ export function initGaitLab() {
       horse.setGait(id);
       prints = []; prevStance = {};
       for (const b of picker.children) b.setAttribute('aria-checked', String(b.dataset.v === id));
-      ff = footfallSVG(g, { cycles: 2, width: 640 });
-      ffHost.replaceChildren(ff.svg);
+      if (ff) ff.disconnect();
+      ff = mountFootfall(ffHost, g, { cycles: 2 });
       groups = beatGroups(g);
       beatEl.replaceChildren(...groups.map(() => h('i')));
       beatFlash = groups.map(() => 0);

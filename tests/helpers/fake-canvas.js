@@ -21,6 +21,17 @@ export function fakeContext(log = { calls: 0, bad: [] }) {
   return { ctx, log };
 }
 
+/** Elemento DOM/SVG mínimo: atributos, filhos e texto. */
+function fakeNode() {
+  const attrs = {};
+  return {
+    children: [], textContent: '',
+    setAttribute(k, v) { attrs[k] = String(v); },
+    getAttribute(k) { return attrs[k] ?? null; },
+    append(...c) { this.children.push(...c); },
+  };
+}
+
 /** Instala document/Path2D/window mínimos. */
 export function installFakeDom() {
   const log = { calls: 0, bad: [] };
@@ -30,6 +41,7 @@ export function installFakeDom() {
     hidden: false,
     documentElement: { dataset: {} },
     createElement: () => ({ width: 0, height: 0, getContext: () => fakeContext(log).ctx }),
+    createElementNS: () => fakeNode(),
   };
   return log;
 }

@@ -3,7 +3,7 @@ import { BANK } from '../quiz/bank.js';
 import { CATS, buildRound, check, rank } from '../quiz/engine.js';
 import { GAITS } from '../engine/gaits.js';
 import { BREEDS } from '../data/breeds.js';
-import { footfallSVG } from './footfall.js';
+import { mountFootfall } from './footfall.js';
 import { drawStill } from './still.js';
 import { breedLook, breedMorph } from './breeds-ui.js';
 import { $, $$, h, fmt, segmented, mount } from './dom.js';
@@ -37,6 +37,7 @@ export function initQuiz() {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* ok */ } };
   const cfg = { cats: new Set(Object.keys(CATS)), n: 12, nivel: 2 };
   let round = [], i = 0, results = [], cur = null;
+  let diagramFF = null; // diagrama da pergunta atual (redesenha se a largura mudar)
 
   // ——— configuração ———
   function setup() {
@@ -88,10 +89,12 @@ export function initQuiz() {
     const { q, done } = cur;
     const okCount = results.filter((r) => r.ok).length;
     const body = [];
+    if (diagramFF) { diagramFF.disconnect(); diagramFF = null; }
     if (q.diagram) {
-      const { svg } = footfallSVG(GAITS[q.diagram], { cursor: false });
-      svg.setAttribute('aria-label', 'Diagrama de apoios de uma andadura não identificada'); // não entrega a resposta
-      body.push(h('div.q__diagram', {}, svg));
+      const host = h('div.q__diagram');
+      // rótulo neutro: não entrega a resposta
+      diagramFF = mountFootfall(host, GAITS[q.diagram], { cursor: false, label: 'Diagrama de apoios de uma andadura não identificada' });
+      body.push(host);
     }
     if (q.breedPic || q.clues) {
       const b = q.breedPic && BREEDS.find((x) => x.id === q.breedPic);

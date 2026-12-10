@@ -71,13 +71,32 @@ const gaitFor = (b) => {
   return 'passo';
 };
 
+const RULER_FONT = { name: '600 11px "Instrument Sans", sans-serif', sub: '10px "JetBrains Mono", monospace', short: '600 10px "Instrument Sans", sans-serif' };
+const rulerName = (b) => b.nome.replace(/ \(.*\)/, '');
+const rulerShort = (b) => `${rulerName(b).split(' ')[0]} ${breedMorph(b).height}`;
+const rulerSub = (b) => `${breedMorph(b).height} cm · ${toHands(breedMorph(b).height)}`;
+
+/**
+ * Como escrever os nomes sob a régua sem encavalar, medindo o texto de verdade:
+ * nome completo + altura numa linha só se couber; senão nome curto em 1, 2 ou 3 linhas alternadas.
+ */
+export function rulerLabels(ctx, sel, slot) {
+  const fits = (ws, r) => ws.every((wd, i) => i + r >= ws.length || (wd + ws[i + r]) / 2 + 8 <= r * slot);
+  const measure = (font, text) => { ctx.font = font; return sel.map((b) => ctx.measureText(text(b)).width); };
+  const name = measure(RULER_FONT.name, rulerName), sub = measure(RULER_FONT.sub, rulerSub);
+  if (fits(name.map((x, i) => Math.max(x, sub[i])), 1)) return { full: true, rows: 1 };
+  const short = measure(RULER_FONT.short, rulerShort);
+  return { full: false, rows: [1, 2].find((r) => fits(short, r)) ?? 3 };
+}
+
 /** Desenha a régua de alturas (todas as raças na mesma escala). color(nomeVarCSS) → cor. */
 export function paintCompare(ctx, { w, h: H, dpr }, breeds, color) {
   ctx.clearRect(0, 0, w, H);
   const sel = breeds.slice().sort((a, b) => breedMorph(a).height - breedMorph(b).height);
-  const ground = H - 34;
   const n = sel.length;
   const { narrow, left, person: px, overlap, slot } = compareLayout(w, n);
+  const labels = rulerLabels(ctx, sel, slot);
+  const ground = H - (labels.rows === 3 ? 46 : 34);
   const k = compareScale({ ground, slot, overlap, heights: sel.map((b) => breedMorph(b).height) }); // px por cm, igual para todos
   // grade
   ctx.strokeStyle = color('--line');
@@ -99,7 +118,7 @@ export function paintCompare(ctx, { w, h: H, dpr }, breeds, color) {
   ctx.fillRect(px - 8 * k, ground - 84 * k, 7 * k, 84 * k);
   ctx.fillRect(px + 1 * k, ground - 84 * k, 7 * k, 84 * k);
   ctx.textAlign = 'center';
-  ctx.fillText('1,75 m', px, ground + 14);
+  ctx.fillText('1,75 m', px, ground + (labels.rows > 1 ? 27 : 14)); // com linhas alternadas, a de cima é do 1º cavalo
   ctx.textAlign = 'left';
   // cavalos: todos na mesma escala; em fila, os da direita (mais altos) ao fundo
   if (!n) return;
@@ -120,19 +139,16 @@ export function paintCompare(ctx, { w, h: H, dpr }, breeds, color) {
     ctx.beginPath(); ctx.moveTo(cx - slot * 0.4, wy); ctx.lineTo(cx + slot * 0.35, wy); ctx.stroke();
     ctx.setLineDash([]);
     ctx.textAlign = 'center';
-    const nome = b.nome.replace(/ \(.*\)/, '');
-    if (narrow) {
-      // nome e altura alternando duas linhas para não encavalar
-      ctx.fillStyle = color('--ink');
-      ctx.font = '600 10px "Instrument Sans", sans-serif';
-      ctx.fillText(`${nome.split(' ')[0]} ${m.height}`, cx, ground + (i % 2 ? 27 : 14));
+    ctx.fillStyle = color('--ink');
+    if (!labels.full) {
+      ctx.font = RULER_FONT.short;
+      ctx.fillText(rulerShort(b), cx, ground + 14 + (i % labels.rows) * 13);
     } else {
-      ctx.fillStyle = color('--ink');
-      ctx.font = '600 11px "Instrument Sans", sans-serif';
-      ctx.fillText(nome, cx, ground + 14);
-      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.font = RULER_FONT.name;
+      ctx.fillText(rulerName(b), cx, ground + 14);
+      ctx.font = RULER_FONT.sub;
       ctx.fillStyle = color('--ink-3');
-      ctx.fillText(`${m.height} cm · ${toHands(m.height)}`, cx, ground + 27);
+      ctx.fillText(rulerSub(b), cx, ground + 27);
     }
     ctx.textAlign = 'left';
   });

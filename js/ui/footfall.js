@@ -48,6 +48,34 @@ export function footfallSVG(gait, { cycles = 2, width = 640, cursor = true } = {
   return { svg, setPhase: (p) => { if (cur) { const xx = x(p % 1); cur.setAttribute('x1', xx); cur.setAttribute('x2', xx); } } };
 }
 
+/** Largura (px) do desenho para um espaço de `hostW` px: o SVG é desenhado no tamanho real, com texto legível. */
+export const footfallWidth = (hostW) => Math.round(Math.min(1000, Math.max(260, hostW || 640)));
+
+/**
+ * Coloca o diagrama em `host` com a largura real dele e redesenha se ela mudar (girar o celular,
+ * redimensionar a janela). Sem isso o viewBox fixo de 640 encolhia o texto para ~5 px no celular.
+ */
+export function mountFootfall(host, gait, opts = {}) {
+  let ff = null, w = 0, phase = 0;
+  const build = () => {
+    const nw = footfallWidth(host.clientWidth);
+    if (ff && Math.abs(nw - w) < 6) return;
+    w = nw;
+    ff = footfallSVG(gait, { ...opts, width: w });
+    if (opts.label) ff.svg.setAttribute('aria-label', opts.label);
+    ff.setPhase(phase);
+    host.replaceChildren(ff.svg);
+  };
+  build();
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(build) : null;
+  if (ro) ro.observe(host);
+  return {
+    get svg() { return ff.svg; },
+    setPhase: (p) => { phase = p; ff.setPhase(p); },
+    disconnect: () => ro && ro.disconnect(),
+  };
+}
+
 /** Pontos de apoio vistos de cima (para o HUD). */
 export function supportDots(g, gait, phase) {
   const pos = { LF: [16, 14], RF: [44, 14], LH: [16, 76], RH: [44, 76] };

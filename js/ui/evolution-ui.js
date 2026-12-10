@@ -66,7 +66,7 @@ function heightSVG(g) {
      <rect x="58" y="${92 - ref}" width="16" height="${ref}" rx="3" fill="none" stroke="var(--ink-3)" stroke-dasharray="3 3"/>
      <rect x="28" y="${92 - hi}" width="18" height="${hi}" rx="3" fill="color-mix(in srgb, var(--rust) 25%, transparent)" stroke="var(--rust)"/>
      <rect x="28" y="${92 - lo}" width="18" height="${lo}" rx="3" fill="var(--rust)"/>
-     <text x="66" y="${88 - ref}" font-size="9" text-anchor="middle" fill="var(--ink-3)" font-family="JetBrains Mono">160</text>`,
+     <text x="75.5" y="${103 - ref}" font-size="14" text-anchor="start" fill="var(--ink-3)" font-family="JetBrains Mono">160</text>`,
     '0 0 100 96', `Altura ${g.altura[0]} a ${g.altura[1]} cm, comparada a um cavalo atual de 160 cm`,
   );
 }

@@ -226,3 +226,27 @@ input[type='search'], input[type='text'], input[type='number'] {
 .refs { columns: 2 340px; column-gap: 2.5rem; font-size: 0.86rem; color: var(--ink-2); padding-left: 1.1rem; }
 .refs li { break-inside: avoid; margin-bottom: 0.55rem; }
 .foot__end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; font-size: 0.82rem; color: var(--ink-3); }
+
+/* ——— Celular e telas de toque ——— */
+/* alvos de toque com pelo menos ~40 px, sem mudar o visual no mouse */
+@media (pointer: coarse) {
+  .btn { min-height: 44px; }
+  .seg button { min-height: 40px; padding-inline: 0.85rem; }
+  .seg--mono button { min-height: 40px; padding-inline: 0.7rem; }
+  .chip { min-height: 40px; padding-inline: 0.9rem; }
+  .nav a { padding-block: 0.7rem; }
+  input[type='range'] { height: 36px; }
+  summary { padding-block: 0.55rem; }
+  .hero__cue { padding-block: 0.6rem 0.35rem; }
+}
+/* campos de texto com 16 px: abaixo disso o iPhone dá zoom ao tocar */
+@media (pointer: coarse), (max-width: 640px) {
+  input[type='search'], input[type='text'], input[type='number'], select, textarea { font-size: 16px; }
+}
+@media (max-width: 640px) {
+  .brand small { display: none; }
+  .topbar .btn--ghost { width: 44px; height: 44px; padding: 0; justify-content: center; flex: none; }
+  .topbar .btn--ghost svg { width: 1.3rem; height: 1.3rem; }
+  /* rótulos pequenos legíveis no celular */
+  .tag, .kicker { font-size: 0.74rem; }
+}

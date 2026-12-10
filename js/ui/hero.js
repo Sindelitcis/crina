@@ -16,6 +16,18 @@ const HERD = [
 
 const groundSpeed = (g) => (g.excursion * g.strideHz) / g.duty; // cm/s
 
+/**
+ * Onde fica o chão, o tamanho dos cavalos e quantos aparecem. Em tela estreita (celular) a faixa
+ * dos cavalos é só o espaço abaixo do texto: chão perto da borda, cavalos maiores e menos deles.
+ */
+export function heroLayout(w, h) {
+  if (w < 700) {
+    const ground = h - Math.min(56, h * 0.06);
+    return { narrow: true, ground, unit: Math.min(w * 0.0027, 1.25), lift: 70, minDepth: 0.6 };
+  }
+  return { narrow: false, ground: h * 0.9, unit: Math.min(h * 0.0024, w * 0.0019), lift: h * 0.12, minDepth: 0 };
+}
+
 export function initHero() {
   const canvas = document.querySelector('.hero__canvas');
   if (!canvas) return;
@@ -48,8 +60,7 @@ export function initHero() {
     const { ctx, w, h, dpr } = st;
     if (!w) return;
     ctx.clearRect(0, 0, w, h);
-    const ground = h * 0.9;
-    const unit = Math.min(h * 0.0024, w * 0.0019); // px/cm do cavalo mais próximo
+    const { ground, unit, lift, minDepth } = heroLayout(w, h); // unit: px/cm do cavalo mais próximo
     scroll += dt * rate * groundSpeed(GAITS.galope) * unit * 0.45; // chão anda o que falta para o casco não deslizar
     ctx.globalAlpha = 0.55;
     hills(ctx, w, h, ground - h * 0.2, h * 0.05, 0.004, colors.paper2, scroll * 0.15);
@@ -65,6 +76,7 @@ export function initHero() {
       ctx.beginPath(); ctx.moveTo(x, ground + 2); ctx.lineTo(x - 3, ground - 5); ctx.moveTo(x + 4, ground + 2); ctx.lineTo(x + 5, ground - 4); ctx.stroke();
     }
     for (const d of horses) {
+      if (d.depth < minDepth) continue;
       const pxPerCm = unit * d.depth;
       const g = GAITS[d.gait];
       if (d.px === null) d.px = d.x * w;
@@ -73,7 +85,7 @@ export function initHero() {
         d.px += dt * rate * groundSpeed(g) * pxPerCm * 0.55; // anda pela tela mais devagar que o chão "real" (câmera acompanha)
         if (d.px > w + 260 * pxPerCm) d.px = -200 * pxPerCm;
       }
-      const y = ground - (1 - d.depth) * h * 0.12;
+      const y = ground - (1 - d.depth) * lift;
       // fora da tela: só anda, não desenha
       if (d.px + 200 * pxPerCm < 0 || d.px - 190 * pxPerCm > w) continue;
       ctx.globalAlpha = 0.55 + d.depth * 0.45;
