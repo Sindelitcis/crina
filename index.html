@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="auto" data-motion="auto" data-text="n">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crina — o cavalo, em detalhe</title>
+  <meta name="description" content="Um estudo vivo do cavalo: andaduras simuladas, genética de pelagens, anatomia, evolução, 68 raças, linha do tempo, almanaque e um quiz difícil de verdade.">
+  <meta name="theme-color" content="#f3ece0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23221a14'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-style='italic' font-size='20' text-anchor='middle' fill='%23f3ece0'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <script>
+    // aplica preferências antes da pintura para não piscar
+    try {
+      const p = JSON.parse(localStorage.getItem('crina:prefs') || '{}');
+      const r = document.documentElement;
+      if (p.theme) r.dataset.theme = p.theme;
+      if (p.text) r.dataset.text = p.text;
+      const m = p.motion || 'auto';
+      r.dataset.motion = m === 'auto' ? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full') : m;
+    } catch (e) {}
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__in">
+      <a class="brand" href="#inicio">Crina <small>Equus caballus</small></a>
+      <nav class="nav" aria-label="Seções">
+        <a href="#andaduras"><span>01</span>Andaduras</a>
+        <a href="#pelagens"><span>02</span>Pelagens</a>
+        <a href="#anatomia"><span>03</span>Anatomia</a>
+        <a href="#evolucao"><span>04</span>Evolução</a>
+        <a href="#racas"><span>05</span>Raças</a>
+        <a href="#historia"><span>06</span>História</a>
+        <a href="#almanaque"><span>07</span>Almanaque</a>
+        <a href="#quiz"><span>08</span>Quiz</a>
+        <a href="#glossario"><span>09</span>Glossário</a>
+      </nav>
+      <button class="btn btn--ghost" popovertarget="prefs" aria-label="Ajustes de visualização">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        <span class="visually-hidden">Ajustes</span>
+      </button>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <div id="prefs" class="prefs" popover>
+    <h2>Ajustes</h2>
+    <div class="prefs__row"><span>Movimento</span>
+      <div class="seg" role="radiogroup" aria-label="Movimento" data-pref="motion">
+        <button role="radio" data-v="auto">Do sistema</button><button role="radio" data-v="reduced">Reduzido</button><button role="radio" data-v="full">Completo</button>
+      </div>
+    </div>
+    <div class="prefs__row"><span>Tema</span>
+      <div class="seg" role="radiogroup" aria-label="Tema" data-pref="theme">
+        <button role="radio" data-v="auto">Do sistema</button><button role="radio" data-v="claro">Papel</button><button role="radio" data-v="noite">Noite</button>
+      </div>
+    </div>
+    <div class="prefs__row"><span>Tamanho do texto</span>
+      <div class="seg" role="radiogroup" aria-label="Tamanho do texto" data-pref="text">
+        <button role="radio" data-v="n">A</button><button role="radio" data-v="g">A+</button><button role="radio" data-v="gg">A++</button>
+      </div>
+    </div>
+    <div class="prefs__row"><span>Som dos cascos (laboratório de andaduras)</span>
+      <div class="seg" role="radiogroup" aria-label="Som" data-pref="sound">
+        <button role="radio" data-v="off">Desligado</button><button role="radio" data-v="on">Ligado</button>
+      </div>
+    </div>
+    <p class="muted" style="font-size:.8rem;margin:0">As escolhas ficam salvas neste navegador.</p>
+  </div>
+
+  <main id="conteudo">
+    <!-- ——— Abertura ——— -->
+    <section id="inicio" class="hero">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="wrap hero__in">
+        <p class="kicker">Um estudo vivo · desenhado em tempo real</p>
+        <h1 class="hero__title">O cavalo,<br><em>em detalhe.</em></h1>
+        <p class="hero__lede">Como ele anda, por que tem a cor que tem, de onde veio, o que acontece dentro dele. Todo cavalo desta página é calculado por código: um esqueleto com cinemática inversa que pisa no tempo certo e uma pelagem que sai de um genótipo real.</p>
+        <dl class="hero__stats">
+          <div><dt>andaduras simuladas</dt><dd>8</dd></div>
+          <div><dt>locos de pelagem</dt><dd>12</dd></div>
+          <div><dt>raças no atlas</dt><dd data-count="breeds">68</dd></div>
+          <div><dt>milhões de anos</dt><dd>56</dd></div>
+          <div><dt>perguntas (+ geradas)</dt><dd data-count="quiz">70</dd></div>
+        </dl>
+        <a class="hero__cue" href="#andaduras">Começar pelo movimento <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <!-- ——— 01 Andaduras ——— -->
+    <section id="andaduras" class="sec">
+      <div class="wrap">
+        <header class="sec__head">
+          <span class="sec__num" aria-hidden="true">01</span>
+          <p class="kicker">Laboratório de andaduras</p>
+          <h2 class="sec__title">Quatro patas, oito ritmos</h2>
+          <p class="sec__lede">Escolha uma andadura e reduza a velocidade. O diagrama embaixo marca quando cada casco está no chão — o mesmo tipo de gráfico que biomecânicos usam para classificar a marcha de qualquer quadrúpede.</p>
+        </header>
+
+        <div class="gait">
+          <div class="gait__picker seg" role="radiogroup" aria-label="Andadura" id="gait-picker"></div>
+
+          <div class="gait__stage card">
+            <canvas id="gait-canvas" aria-label="Cavalo animado na andadura selecionada" role="img"></canvas>
+            <div class="gait__hud">
+              <div class="support" id="gait-support" aria-live="off">
+                <svg viewBox="0 0 60 90" aria-hidden="true"><g id="support-dots"></g></svg>
+                <div><span class="mono muted">apoio</span><strong id="support-label">—</strong></div>
+              </div>
+              <div class="beat mono" id="gait-beat" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="gait__controls">
+            <button class="btn btn--solid" id="gait-play" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span>Pausar</span>
+            </button>
+            <label class="ctl"><span class="mono">velocidade <output id="gait-rate-out">0,5×</output></span>
+              <input type="range" id="gait-rate" min="0.05" max="1" step="0.05" value="0.5"></label>
+            <label class="ctl"><span class="mono">fase do ciclo <output id="gait-phase-out">0%</output></span>
+              <input type="range" id="gait-phase" min="0" max="0.999" step="0.001" value="0"></label>
+            <button class="btn" id="gait-prints" aria-pressed="true">Pegadas</button>
+          </div>
+
+          <figure class="gait__diagram card">
+            <figcaption class="mono muted">Diagrama de apoios · 2 ciclos · barra = casco no chão</figcaption>
+            <div id="gait-footfall"></div>
+          </figure>
+
+          <article class="gait__info card" id="gait-info"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ——— 02 Pelagens ——— -->
+    <section id="pelagens" class="sec">
+      <div class="wrap">
+        <header class="sec__head">
+          <span class="sec__num" aria-hidden="true">02</span>
+          <p class="kicker">Laboratório de genética</p>
+          <h2 class="sec__title">Dois pigmentos, centenas de pelagens</h2>
+          <p class="sec__lede">Toda cor de cavalo sai de dois pigmentos — preto (eumelanina) e vermelho (feomelanina) — distribuídos e diluídos por um punhado de genes. Monte o genótipo de uma égua e de um garanhão e veja o que pode nascer.</p>
+        </header>
+
+        <div class="gen">
+          <div class="gen__parents seg" role="tablist" aria-label="Animal em edição" id="gen-tabs">
+            <button role="tab" data-slot="mae" aria-selected="true" aria-pressed="true">Égua</button>
+            <button role="tab" data-slot="pai" aria-selected="false" aria-pressed="false">Garanhão</button>
+          </div>
+          <div class="gen__presets chips" id="gen-presets" aria-label="Pelagens prontas"></div>
+
+          <div class="gen__loci card" id="gen-loci" role="tabpanel"></div>
+
+          <div class="gen__view card">
+            <canvas id="gen-canvas" role="img" aria-label="Cavalo com a pelagem do genótipo escolhido"></canvas>
+            <div class="gen__name">
+              <p class="kicker" id="gen-slot-label">Égua</p>
+              <h3 id="gen-name">—</h3>
+              <p class="mono muted" id="gen-en"></p>
+              <p class="mono gen__geno" id="gen-geno"></p>
+            </div>
+            <label class="ctl" id="gen-gray-ctl" hidden><span class="mono">idade do tordilho <output id="gen-gray-out"></output></span>
+              <input type="range" id="gen-gray" min="0" max="1" step="0.01" value="0.55"></label>
+            <ul class="gen__notes" id="gen-notes"></ul>
+          </div>
+
+          <div class="gen__cross card">
+            <h3>Potro: o que pode nascer</h3>
+            <p class="muted" id="cross-sub"></p>
+            <div class="cross__grid">
+              <div><h4 class="mono">Cor (base + diluições)</h4><ol class="dist" id="cross-colors"></ol></div>
+              <div><h4 class="mono">Padrões e riscos</h4><ol class="dist" id="cross-patterns"></ol></div>
+            </div>
+            <div id="cross-warn"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ——— 03 Anatomia ——— -->
+    <section id="anatomia" class="sec">
+      <div class="wrap">
+        <header class="sec__head">
+          <span class="sec__num" aria-hidden="true">03</span>
+          <p class="kicker">Hipologia</p>
+          <h2 class="sec__title">Um corpo feito para fugir</h2>
+          <p class="sec__lede">Presa de planície, o cavalo foi moldado para enxergar quase tudo ao redor, comer o dia inteiro e correr com o mínimo de energia. Toque nos pontos do exterior ou explore os sistemas.</p>
+        </header>
+
+        <div class="anat">
+          <div class="anat__tabs seg" role="tablist" aria-label="Sistemas" id="anat-tabs">
+            <button role="tab" data-tab="exterior" aria-selected="true" aria-pressed="true">Exterior e esqueleto</button>
+            <button role="tab" data-tab="visao" aria-selected="false" aria-pressed="false">Visão</button>
+            <button role="tab" data-tab="digestao" aria-selected="false" aria-pressed="false">Digestão</button>
+            <button role="tab" data-tab="dentes" aria-selected="false" aria-pressed="false">Dentes e idade</button>
+          </div>
+
+          <div class="anat__panel" data-panel="exterior">
+            <div class="anat__stage card">
+              <canvas id="anat-canvas" role="img" aria-label="Cavalo com esqueleto e pontos anatômicos"></canvas>
+              <div class="anat__hot" id="anat-hot"></div>
+              <div class="anat__mode seg" role="radiogroup" aria-label="Camada">
+                <button role="radio" data-mode="mix" aria-checked="true">Pele + ossos</button>
+                <button role="radio" data-mode="pele" aria-checked="false">Pele</button>
+                <button role="radio" data-mode="ossos" aria-checked="false">Ossos</button>
+              </div>
+            </div>
+            <aside class="anat__card card" id="anat-card" aria-live="polite"></aside>
+          </div>
+
+          <div class="anat__panel" data-panel="visao" hidden>
+            <div class="vision card">
+              <svg id="vision-svg" viewBox="-200 -200 400 400" role="img" aria-label="Campo visual do cavalo visto de cima"></svg>
+              <div class="vision__side">
+                <div class="seg" role="radiogroup" aria-label="Comparar" id="vision-cmp">
+                  <button role="radio" data-v="cavalo" aria-checked="true">Cavalo</button>
+                  <button role="radio" data-v="humano" aria-checked="false">Humano</button>
+                </div>
+                <dl class="vision__legend" id="vision-legend"></dl>
+                <h4>Cores: você × cavalo</h4>
+                <p class="muted" style="font-size:.88rem">Simulação aproximada de visão dicromática. O vermelho e o laranja se aproximam do verde e do marrom; azul e amarelo seguem distinguíveis.</p>
+                <div class="swatches" id="swatches"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="anat__panel" data-panel="digestao" hidden>
+            <div class="gut card" id="gut"></div>
+          </div>
+
+          <div class="anat__panel" data-panel="dentes" hidden>
+            <div class="teeth card" id="teeth"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ——— 04 Evolução ——— -->
+    <section id="evolucao" class="sec evo">
+      <div class="wrap">
+        <header class="sec__head">
+          <span class="sec__num" aria-hidden="true">04</span>
+          <p class="kicker">56 milhões de anos</p>
+          <h2 class="sec__title">De quatro dedos a um</h2>
+          <p class="sec__lede">A história do cavalo foi por muito tempo desenhada como uma escada. Hoje é um arbusto: vários gêneros convivendo, ramos que se extinguiram, migrações de ida e volta pela Beríngia. Role para atravessar o tempo.</p>
+        </header>
+      </div>
+      <div class="evo__pin" id="evo-pin">
+        <div class="evo__sticky">
+          <div class="evo__ruler" id="evo-ruler" aria-hidden="true"><div class="evo__epochs" id="evo-epochs"></div><div class="evo__now mono" id="evo-now"></div></div>
+          <div class="evo__track" id="evo-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ——— 05 Raças ——— -->
+    <section id="racas" class="sec">
+      <div class="wrap">
+        <header class="sec__head">
+          <span class="sec__num" aria-hidden="true">05</span>
+          <p class="kicker">Atlas</p>
+          <h2 class="sec__title">Raças, do Falabella ao Shire</h2>
+          <p class="sec__lede">68 raças, cada uma desenhada com as proporções e um genótipo de pelagem típico. Ficha técnica completa (peso, temperamento, pelagens, andaduras, situação de conservação, nomes famosos, quem influenciou quem), tabela ordenável, régua de alturas em escala real e um desafio de identificação por pistas.</p>
+        </header>
+
+        <div class="breeds__bar">
+          <input type="search" id="breed-q" placeholder="Buscar raça, país, aptidão…" aria-label="Buscar raça">
+          <div class="chips" id="breed-tipos" aria-label="Filtrar por tipo"></div>
+          <div class="seg" role="radiogroup" aria-label="Ordenar" id="breed-sort">
+            <button role="radio" data-v="nome" aria-checked="true">A–Z</button>
+            <button role="radio" data-v="alt-" aria-checked="false">Mais altos</button>
+            <button role="radio" data-v="alt+" aria-checked="false">Mais baixos</button>
+          </div>
+        </div>
+
+        <div class="compare card" id="compare">
+          <div class="compare__head">
+            <h3>Régua de alturas</h3>
+            <p class="muted mono" id="compare-hint">Marque “comparar” nos cartões.</p>
+          </div>
+          <canvas id="compare-canvas" role="img" aria-label="Comparação de alturas entre raças"></canvas>
+        </div>
+
+        <ul class="breeds" id="breeds"></ul>
+        <p class="muted" id="breeds-empty" hidden>Nenhuma raça encontrada.</p>
+      </div>
+      <dialog class="breed-dlg" id="breed-dlg"></dialog>
+    </section>
+
+    <!-- ——— 06 História ——— -->
+    <section id="historia" class="sec">
+      <div class="wrap">
+        <header class="sec__head">
+          <span class="sec__num" aria-hidden="true">06</span>
+          <p class="kicker">Cavalo × humanidade</p>
+          <h2 class="sec__title">Seis mil anos de parceria (e quarenta mil de pinturas)</h2>
+          <p class="sec__lede">O que os genomas antigos mudaram na história da domesticação — e os momentos em que o cavalo redesenhou guerras, ciência e o Brasil.</p>
+        </header>
+        <div class="chips" id="hist-tags" aria-label="Filtrar linha do tempo"></div>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- ——— 07 Almanaque ——— -->
+    <section id="almanaque" class="sec">
+      <div class="wrap">
+        <header class="sec__head">
+          <span class="sec__num" aria-hidden="true">07</span>
+          <p class="kicker">Almanaque</p>
+          <h2 class="sec__title">Números que ninguém te contou</h2>
+          <p class="sec__lede">Fatos curtos, com o número na frente. Filtre por tema ou sorteie um.</p>
+        </header>
+        <div class="alm__bar">
+          <div class="chips" id="alm-cats"></div>
+          <button class="btn" id="alm-random">Sortear um fato</button>
+        </div>
+        <div class="facts" id="facts"></div>
+      </div>
+    </section>
+
+    <!-- ——— 08 Quiz ——— -->
+    <section id="quiz" class="sec">
+      <div class="wrap">
+        <header class="sec__head">
+          <span class="sec__num" aria-hidden="true">08</span>
+          <p class="kicker">Prova</p>
+          <h2 class="sec__title">O quiz que não pega leve</h2>
+          <p class="sec__lede">Nada de “quantas patas tem um cavalo”. Perguntas técnicas, alternativas plausíveis, marque-todas, ordenação, contas de genética geradas na hora e diagramas de apoio para identificar. Sem cronômetro.</p>
+        </header>
+        <div class="quiz card" id="quiz-app"></div>
+      </div>
+    </section>
+
+    <!-- ——— 09 Glossário ——— -->
+    <section id="glossario" class="sec">
+      <div class="wrap">
+        <header class="sec__head">
+          <span class="sec__num" aria-hidden="true">09</span>
+          <p class="kicker">Glossário</p>
+          <h2 class="sec__title">Vocabulário de baia</h2>
+        </header>
+        <input type="search" id="glo-q" placeholder="Filtrar termos…" aria-label="Filtrar glossário" class="glo__q">
+        <dl class="glo" id="glo"></dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <h2>Referências principais</h2>
+      <ol class="refs">
+        <li>Librado, P. et al. (2024). Widespread horse-based mobility arose around 2,200 BCE in Eurasia. <i>Nature</i>.</li>
+        <li>Librado, P. et al. (2021). The origins and spread of domestic horses from the Western Eurasian steppes. <i>Nature</i>.</li>
+        <li>Gaunitz, C. et al. (2018). Ancient genomes revisit the ancestry of domestic and Przewalski’s horses. <i>Science</i>.</li>
+        <li>Orlando, L. et al. (2013). Recalibrating Equus evolution using the genome sequence of an early Middle Pleistocene horse. <i>Nature</i>.</li>
+        <li>Andersson, L. S. et al. (2012). Mutations in DMRT3 affect locomotion in horses and spinal circuit function in mice. <i>Nature</i>.</li>
+        <li>Wade, C. M. et al. (2009). Genome sequence, comparative analysis, and population genetics of the domestic horse. <i>Science</i>.</li>
+        <li>Pruvost, M. et al. (2011). Genotypes of predomestic horses match phenotypes painted in Paleolithic works of cave art. <i>PNAS</i>.</li>
+        <li>Cook, D. et al. (2008). Missense mutation in exon 2 of SLC36A1 responsible for champagne dilution in horses. <i>PLoS Genetics</i>.</li>
+        <li>Voß, K. et al. (2020). Coat color roan shows association with KIT variants and no evidence of lethality in Icelandic horses. <i>Genes</i>.</li>
+        <li>Wathan, J. et al. (2015). EquiFACS: The Equine Facial Action Coding System. <i>PLoS ONE</i>.</li>
+        <li>Heffner, R. S. &amp; Heffner, H. E. (1983). Hearing in large mammals: horses and cattle. <i>Behavioral Neuroscience</i>.</li>
+        <li>Hill, E. W. et al. (2010). A sequence polymorphism in MSTN predicts sprinting ability in Thoroughbred horses. <i>PLoS ONE</i>.</li>
+        <li>MacFadden, B. J. (2005). Fossil horses — evidence for evolution. <i>Science</i>.</li>
+        <li>Muybridge, E. (1878). <i>The Horse in Motion</i>.</li>
+      </ol>
+      <p class="muted" style="font-size:.86rem;max-width:70ch;margin-top:1.5rem">Faixas de altura e datas são aproximadas e variam entre fontes e associações. Nomes de pelagem seguem o uso mais comum no Brasil, com o termo genético internacional ao lado — a nomenclatura regional varia bastante.</p>
+      <div class="foot__end"><span>Crina · estudo vivo do cavalo</span><span>Desenhos gerados por código, sem imagens externas.</span></div>
+    </div>
+  </footer>
+</body>
+</html>
