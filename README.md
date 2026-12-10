@@ -2,6 +2,8 @@
 
 Um estudo vivo do cavalo, numa página só. Todo cavalo do site é desenhado por código, em tempo real: um esqueleto com cinemática inversa que pisa no tempo certo de cada andadura e uma pelagem calculada a partir de um genótipo de verdade. Nenhuma imagem externa.
 
+**No ar:** https://sindelitcis.github.io/crina/
+
 ## Seções
 
 | | Seção | O que tem |
@@ -18,9 +20,9 @@ Um estudo vivo do cavalo, numa página só. Todo cavalo do site é desenhado por
 
 Ajustes de visualização (movimento, tema, tamanho do texto, som) ficam salvos no navegador. Com movimento reduzido, nada se mexe sozinho.
 
-## Rodar
+## Rodar localmente
 
-Não há build: é HTML, CSS e módulos JavaScript.
+Não há build: é HTML, CSS e módulos JavaScript. Cada push no `main` republica o site no GitHub Pages; para testar antes no seu computador:
 
 ```sh
 npm run dev   # python -m http.server 5173
